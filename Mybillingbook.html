@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Billing Book</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: white;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    .bill-form input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid black;
+      border-radius: 5px;
+    }
+
+    .bill-form button {
+      width: 100%;
+      padding: 10px;
+      background: green;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 20px;
+      border-collapse: collapse;
+    }
+
+    table, th, td {
+      border: 1px solid #ddd;
+    }
+
+    th, td {
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background: #28a745;
+      color: white;
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Billing Book</h1>
+
+  <div class="bill-form">
+    <input type="text" id="item" placeholder="Item Name">
+    <input type="number" id="quantity" placeholder="Quantity">
+    <input type="number" id="price" placeholder="Price">
+    <button onclick="addBill()">Add Item</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th>Quantity</th>
+        <th>Price</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    <tbody id="billTable">
+    </tbody>
+  </table>
+</div>
+
+<script>
+function addBill() {
+  const item = document.getElementById('item').value;
+  const quantity = document.getElementById('quantity').value;
+  const price = document.getElementById('price').value;
+
+  if(item === '' || quantity === '' || price === '') {
+    alert('Please fill all fields');
+    return;
+  }
+
+  const total = quantity * price;
+
+  const table = document.getElementById('billTable');
+  const row = table.insertRow();
+
+  row.insertCell(0).innerText = item;
+  row.insertCell(1).innerText = quantity;
+  row.insertCell(2).innerText = price;
+  row.insertCell(3).innerText = total;
+
+  document.getElementById('item').value = '';
+  document.getElementById('quantity').value = '';
+  document.getElementById('price').value = '';
+}
+</script>
+
+</body>
+</html>
